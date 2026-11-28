@@ -41,8 +41,12 @@ pip uninstall -y pricegraph-cli
 * CSV output neutralizes spreadsheet formula prefixes (`=`, `+`, `-`, `@`, `\t`, `\r`).
 * Exit codes: `0` OK, `2` invalid input, `3` not found (`404`), `4` restricted (`401`/`402`/`403`), `5` rate-limited/unavailable (`429`/`503`), `6` transport/malformed response.
 
-## Privacy & Commercial Model
+## Privacy & Data Handling
 
-* **No affiliate links or redirects:** The CLI never contains affiliate URLs, sets affiliate cookies, or opens `/go/*` endpoints. `pricegraph open` launches only validated first-party `https://www.pricegraph.co.uk/product/<slug>?utm_source=cli` pages (`--no-utm` omits `utm_source=cli`).
+* **First-party product pages only:** `pricegraph open` launches only validated `https://www.pricegraph.co.uk/product/<slug>?utm_source=cli` pages in your browser (`--no-utm` omits `utm_source=cli`).
 * **Minimal, opt-out telemetry:** By default, requests send `User-Agent: pricegraph-cli/<version>` and `X-PriceGraph-Client: cli/<version>`. Set `PRICEGRAPH_NO_TELEMETRY=1` (or `PRICEGRAPH_TELEMETRY=0`) to omit `X-PriceGraph-Client` and use a generic `User-Agent`.
 * **No persistent catalogue cache:** Only short-TTL (`15m`) product page references for numbered `pricegraph open <n>` are stored locally (`~/.cache/pricegraph-cli/recent_refs.json`).
+
+## Advertising & Affiliate Disclosure
+
+PriceGraph UK is an independent price comparison service. When you buy through links on our website, we may earn an affiliate commission at no extra cost to you. Retailer prices, stock availability, and delivery charges are updated regularly from UK retailers, but are for guidance and informational purposes only—please confirm current pricing, stock, and delivery terms directly on the retailer's website prior to purchase.
